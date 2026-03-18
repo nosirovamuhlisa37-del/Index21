@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dizayn Maktabi — Qabul 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --rust: #b5451b;
+    --sage: #5a6b55;
+    --mist: #e8e4dc;
+    --white: #fdfaf5;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── LOADER ─────────────────────────────────────── */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hide { opacity: 0; visibility: hidden; }
+  .loader-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ── NAV ────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-apply-btn {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.4rem;
+    opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-apply-btn:hover { background: var(--gold) !important; color: var(--ink) !important; }
+  .burger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none;
+  }
+  .burger span { width: 24px; height: 1.5px; background: var(--ink); display: block; transition: 0.3s; }
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; top: 60px;
+    background: var(--cream);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem; z-index: 99;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LANG SWITCHER ──────────────────────────────── */
+  .lang-switch {
+    display: flex; gap: 0.4rem;
+    background: var(--mist);
+    padding: 0.25rem;
+    border-radius: 4px;
+  }
+  .lang-btn {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    border: none; cursor: pointer;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--ink); color: var(--cream); }
+
+  /* ── SECTIONS ───────────────────────────────────── */
+  section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+  }
+  section.active { display: flex; }
+  section.no-full { min-height: auto; display: none; }
+  section.no-full.active { display: block; }
+
+  /* ── PAGE 1: HERO ───────────────────────────────── */
+  #hero {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(90,107,85,0.15) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: 
+      linear-gradient(var(--cream) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 8rem 3rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.35rem 1rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--cream); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,240,232,0.3);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 3rem;
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.2rem;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAGE 2: ABOUT ──────────────────────────────── */
+  #about {
+    background: var(--white);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .body-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(15,14,12,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .about-card-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .about-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-left: 3px solid var(--gold);
+  }
+  .about-card-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .about-card-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ── PAGE 3: DIRECTIONS ─────────────────────────── */
+  #directions {
+    background: var(--cream);
+    padding: 8rem 3rem;
+    align-items: center;
+    min-height: auto;
+  }
+  #directions.active { display: flex; }
+  .directions-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .directions-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(15,14,12,0.1);
+  }
+  .dir-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dir-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .dir-card:hover { background: var(--ink); }
+  .dir-card:hover .dir-num,
+  .dir-card:hover .dir-name,
+  .dir-card:hover .dir-tags span { color: rgba(245,240,232,0.7); }
+  .dir-card:hover .dir-name { color: var(--gold); }
+  .dir-card:hover::before { transform: scaleX(1); }
+  .dir-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .dir-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .dir-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .dir-tags span {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(15,14,12,0.4);
+    background: var(--mist);
+    padding: 0.2rem 0.6rem;
+  }
+  .dir-card:hover .dir-tags span { background: rgba(255,255,255,0.1); }
+  .ru-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    background: var(--gold); color: var(--ink);
+    padding: 0.15rem 0.5rem;
+  }
+
+  /* ── PAGE 4: EXAM ───────────────────────────────── */
+  #exam {
+    background: var(--ink);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .exam-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .exam-inner .section-title,
+  .exam-inner .body-text { color: var(--cream); }
+  .exam-inner .body-text { color: rgba(245,240,232,0.6); }
+  .exam-days {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+    margin-top: 4rem;
+  }
+  .exam-day {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .exam-day:hover { border-color: var(--gold); }
+  .day-num {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    position: absolute; top: 1rem; right: 2rem;
+    line-height: 1;
+  }
+  .day-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .day-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .day-items { list-style: none; }
+  .day-items li {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.6);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+    line-height: 1.5;
+  }
+  .day-items li:last-child { border-bottom: none; }
+  .day-score {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .day-score-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,232,0.4);
+    text-transform: uppercase;
+  }
+  .exam-total {
+    margin-top: 3rem;
+    padding: 2.5rem 3rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .total-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .total-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  /* ── PAGE 5: PORTFOLIO ──────────────────────────── */
+  #portfolio {
+    background: var(--white);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .port-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;
+  }
+  .port-requirements {
+    margin-top: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .req-row {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .req-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+  }
+  .req-text strong {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .req-text p { font-size: 0.88rem; color: rgba(15,14,12,0.6); line-height: 1.6; }
+  .port-visual {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 4px;
+  }
+  .port-cell {
+    aspect-ratio: 0.707;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px dashed rgba(15,14,12,0.15);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(15,14,12,0.3);
+    text-align: center;
+    padding: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .port-cell:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .port-cell.filled {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: transparent;
+    font-size: 0.65rem;
+  }
+  .port-legend {
+    margin-top: 1.5rem;
+    display: flex; gap: 1.5rem;
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: rgba(15,14,12,0.5);
+    align-items: center;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    display: inline-block; margin-right: 0.4rem;
+  }
+  .docs-list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--mist);
+    padding-top: 2rem;
+  }
+  .docs-list h4 {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.2rem; color: var(--gold);
+  }
+  .doc-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--mist);
+    font-size: 0.88rem;
+  }
+  .doc-num {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--gold);
+    width: 24px; flex-shrink: 0;
+  }
+
+  /* ── PAGE 6: REQUIREMENTS ───────────────────────── */
+  #requirements {
+    background: var(--cream);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .req-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .req-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 4rem;
+  }
+  .req-block {
+    padding: 3rem;
+    background: var(--white);
+  }
+  .req-block-icon {
+    font-size: 2.5rem; margin-bottom: 1.5rem;
+  }
+  .req-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .req-block ul { list-style: none; }
+  .req-block ul li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--mist);
+    font-size: 0.88rem;
+    color: rgba(15,14,12,0.7);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .req-block ul li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .timeline-bar {
+    margin-top: 4rem;
+    background: var(--white);
+    padding: 3rem;
+  }
+  .timeline-bar h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; margin-bottom: 2.5rem;
+  }
+  .timeline {
+    display: flex; gap: 0; position: relative;
+    overflow-x: auto; padding-bottom: 1rem;
+  }
+  .tl-item {
+    flex: 1; min-width: 150px;
+    padding-right: 2rem;
+    position: relative;
+  }
+  .tl-item::after {
+    content: '';
+    position: absolute; top: 8px; left: 0; right: 0;
+    height: 1px; background: var(--mist);
+  }
+  .tl-dot {
+    width: 18px; height: 18px;
+    border: 2px solid var(--gold);
+    background: var(--white);
+    border-radius: 50%;
+    position: relative; z-index: 1;
+    margin-bottom: 1rem;
+  }
+  .tl-dot.active { background: var(--gold); }
+  .tl-date {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .tl-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: rgba(15,14,12,0.6);
+    line-height: 1.4;
+  }
+
+  /* ── PAGE 7: CONSULTATION ───────────────────────── */
+  #consultation {
+    background: var(--sage);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .cons-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: center;
+  }
+  .cons-inner .section-title,
+  .cons-inner .section-label { color: var(--cream); }
+  .cons-inner .body-text { color: rgba(245,240,232,0.7); }
+  .cons-items { list-style: none; margin-top: 2rem; }
+  .cons-items li {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.15);
+  }
+  .cons-icon {
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .cons-text strong {
+    display: block; color: var(--cream);
+    font-size: 0.88rem; margin-bottom: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+  .cons-text p { font-size: 0.8rem; color: rgba(245,240,232,0.6); line-height: 1.5; }
+  .cons-highlight {
+    background: rgba(245,240,232,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3rem;
+  }
+  .cons-highlight .big-num {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    color: var(--gold);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .cons-highlight p {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ── PAGE 8: SCORING ────────────────────────────── */
+  #scoring {
+    background: var(--white);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .scoring-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .scoring-cards {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 4rem;
+  }
+  .score-card {
+    padding: 3rem 2.5rem;
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .score-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.08));
+  }
+  .score-bar-wrap {
+    margin: 1.5rem 0;
+    height: 4px; background: var(--mist);
+    position: relative;
+  }
+  .score-bar {
+    height: 100%; background: var(--gold);
+    animation: fillBar 1.5s ease forwards;
+    width: 0;
+  }
+  @keyframes fillBar { to { width: 100%; } }
+  .score-card-num {
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 300;
+    color: var(--ink); line-height: 1;
+  }
+  .score-card-label {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .score-card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem; margin: 1rem 0;
+  }
+  .criteria-list { list-style: none; }
+  .criteria-list li {
+    font-size: 0.82rem; padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(15,14,12,0.06);
+    color: rgba(15,14,12,0.65);
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .criteria-list li::before { content: '◆'; font-size: 0.4rem; color: var(--gold); flex-shrink: 0; }
+  .total-banner {
+    margin-top: 3rem;
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+  }
+  .total-banner .label {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(245,240,232,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .total-banner .big {
+    font-family: var(--font-display);
+    font-size: 3.5rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .total-banner .desc {
+    font-size: 0.88rem; color: rgba(245,240,232,0.6);
+    max-width: 400px; line-height: 1.6;
+  }
+
+  /* ── PAGE 9: INFRASTRUCTURE ─────────────────────── */
+  #infrastructure {
+    background: var(--cream);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .infra-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .infra-grid {
+    display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5px;
+    background: rgba(15,14,12,0.08);
+    margin-top: 4rem;
+  }
+  .infra-card {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+  }
+  .infra-card:hover { background: var(--ink); }
+  .infra-card:hover .infra-title,
+  .infra-card:hover .infra-text { color: var(--cream); }
+  .infra-card:hover .infra-icon { filter: invert(1); }
+  .infra-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+  .infra-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 400;
+    margin-bottom: 1rem; transition: color 0.3s;
+  }
+  .infra-text {
+    font-size: 0.85rem; color: rgba(15,14,12,0.6);
+    line-height: 1.7; transition: color 0.3s;
+  }
+
+  /* ── PAGE 10: COMMITTEE ─────────────────────────── */
+  #committee {
+    background: var(--ink);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .comm-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .comm-inner .section-title,
+  .comm-inner .section-label { color: var(--cream); }
+  .comm-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .comm-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 2.5rem 2rem;
+    transition: border-color 0.3s;
+  }
+  .comm-card:hover { border-color: var(--gold); }
+  .comm-avatar {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .comm-role {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .comm-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem; color: var(--cream);
+    font-weight: 400; line-height: 1.3;
+  }
+
+  /* ── PAGE 11: RESULTS ───────────────────────────── */
+  #results {
+    background: var(--white);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .results-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .results-timeline {
+    margin-top: 3rem;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .rt-item {
+    display: flex; gap: 2rem;
+    position: relative;
+  }
+  .rt-item:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 20px; top: 40px; bottom: -20px;
+    width: 1px; background: var(--mist);
+  }
+  .rt-dot-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    flex-shrink: 0; padding-top: 0.5rem;
+  }
+  .rt-dot {
+    width: 18px; height: 18px;
+    border: 2px solid var(--gold);
+    background: var(--white);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .rt-content {
+    padding: 0 0 3rem;
+  }
+  .rt-time {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .rt-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem; margin-bottom: 0.5rem;
+  }
+  .rt-desc {
+    font-size: 0.83rem; color: rgba(15,14,12,0.6); line-height: 1.6;
+  }
+  .appeal-box {
+    background: var(--cream);
+    padding: 3rem;
+    margin-top: 3rem;
+    border-left: 4px solid var(--rust);
+  }
+  .appeal-box h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; margin-bottom: 1rem; color: var(--rust);
+  }
+  .appeal-box p {
+    font-size: 0.85rem; color: rgba(15,14,12,0.65); line-height: 1.7;
+  }
+  .rating-preview {
+    background: var(--cream);
+    padding: 2.5rem;
+  }
+  .rating-preview h4 {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .rating-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(15,14,12,0.06);
+  }
+  .rating-rank {
+    font-family: var(--font-display);
+    font-size: 1.3rem; color: var(--gold); width: 2rem;
+  }
+  .rating-bar-wrap {
+    flex: 1; height: 3px; background: var(--mist);
+  }
+  .rating-bar { height: 100%; background: var(--gold); }
+  .rating-score {
+    font-family: var(--font-display);
+    font-size: 1rem; color: var(--ink);
+    width: 3.5rem; text-align: right;
+  }
+
+  /* ── PAGE 12: APPLY ─────────────────────────────── */
+  #apply {
+    background: var(--cream);
+    padding: 8rem 3rem;
+    align-items: center;
+  }
+  .apply-inner {
+    max-width: 900px; margin: 0 auto; width: 100%;
+  }
+  .apply-steps {
+    display: flex; gap: 0;
+    margin: 3rem 0 4rem;
+    position: relative;
+  }
+  .apply-steps::before {
+    content: '';
+    position: absolute; top: 14px; left: 14px; right: 14px;
+    height: 1px; background: var(--mist); z-index: 0;
+  }
+  .step {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    cursor: pointer; position: relative; z-index: 1;
+  }
+  .step-dot {
+    width: 28px; height: 28px;
+    border: 2px solid var(--mist);
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .step.active .step-dot { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+  .step.done .step-dot { border-color: var(--sage); background: var(--sage); color: white; }
+  .step-label {
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(15,14,12,0.4);
+    text-align: center;
+  }
+  .step.active .step-label { color: var(--gold); }
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+  .form-group { margin-bottom: 2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.7rem; color: rgba(15,14,12,0.6);
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    border-radius: 0;
+  }
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group input.error { border-color: var(--rust); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .dir-select-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .dir-option {
+    padding: 0.8rem;
+    border: 1px solid var(--mist);
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.78rem;
+    transition: all 0.2s;
+    line-height: 1.3;
+    background: var(--white);
+  }
+  .dir-option:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .dir-option.selected { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+  .lang-options {
+    display: flex; gap: 1rem; margin-top: 0.5rem;
+  }
+  .lang-option {
+    flex: 1; padding: 1.2rem;
+    border: 1px solid var(--mist);
+    cursor: pointer; text-align: center;
+    transition: all 0.2s; background: var(--white);
+  }
+  .lang-option:hover { border-color: var(--gold); }
+  .lang-option.selected { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+  .lang-option .flag { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+  .lang-option .lname { font-size: 0.8rem; }
+  .form-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 3rem;
+  }
+  .btn-next {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .btn-next:hover { background: var(--gold); color: var(--ink); }
+  .btn-back-form {
+    background: transparent; border: none;
+    font-family: var(--font-body);
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    color: rgba(15,14,12,0.5); padding: 1rem 0;
+    transition: color 0.2s;
+  }
+  .btn-back-form:hover { color: var(--ink); }
+  .confirm-box {
+    background: var(--white);
+    padding: 3rem;
+    border: 1px solid var(--mist);
+  }
+  .confirm-row {
+    display: flex; justify-content: space-between;
+    padding: 1rem 0; border-bottom: 1px solid var(--mist);
+    font-size: 0.9rem;
+  }
+  .confirm-row .key {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(15,14,12,0.45);
+  }
+  .confirm-row .val { font-weight: 500; }
+  .success-screen {
+    text-align: center; padding: 4rem 2rem;
+    display: none;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    font-size: 4rem; margin-bottom: 2rem;
+    animation: pop 0.5s ease;
+  }
+  @keyframes pop { 0%{transform:scale(0)} 80%{transform:scale(1.1)} 100%{transform:scale(1)} }
+  .success-screen h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem; margin-bottom: 1rem;
+  }
+  .success-screen p {
+    font-size: 0.9rem; color: rgba(15,14,12,0.6); line-height: 1.7;
+    max-width: 400px; margin: 0 auto 2rem;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 4rem 3rem;
+    color: rgba(245,240,232,0.5);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem; color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-doc {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLLBAR ──────────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .about-inner, .port-inner, .cons-inner, .results-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .exam-days, .scoring-cards { grid-template-columns: 1fr; }
+    .req-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .hero-content { padding: 7rem 1.5rem 4rem; }
+    section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .form-row { grid-template-columns: 1fr; }
+    .dir-select-grid { grid-template-columns: repeat(2,1fr); }
+    .infra-grid { grid-template-columns: 1fr; }
+    .about-card-grid { grid-template-columns: 1fr; }
+    nav .lang-switch { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <span class="loader-text">DIZAYN MAKTABI</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('hero')">
+    <span>Dizayn</span> Maktabi
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('about')">Maktab</a></li>
+    <li><a href="#" onclick="showPage('directions')">Yo'nalishlar</a></li>
+    <li><a href="#" onclick="showPage('exam')">Imtihon</a></li>
+    <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+    <li><a href="#" onclick="showPage('apply')" class="nav-apply-btn">Ariza</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="langUZ" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" id="langRU" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('about');toggleMenu()">Maktab haqida</a>
+  <a href="#" onclick="showPage('directions');toggleMenu()">Yo'nalishlar</a>
+  <a href="#" onclick="showPage('exam');toggleMenu()">Imtihon</a>
+  <a href="#" onclick="showPage('portfolio');toggleMenu()">Portfolio</a>
+  <a href="#" onclick="showPage('consultation');toggleMenu()">Konsultatsiya</a>
+  <a href="#" onclick="showPage('apply');toggleMenu()">Ariza topshirish</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 1: HERO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="hero" class="active">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-uz="Qabul 2026 — Hujjat: TT-2026-DIZAYN-V.2" data-ru="Приём 2026 — Документ: TT-2026-DIZAYN-V.2">
+      Qabul 2026 — Hujjat: TT-2026-DIZAYN-V.2
+    </div>
+    <h1 class="hero-title">
+      <span data-uz="Respublika<br><em>Ixtisoslashtirilgan</em><br>Dizayn Maktabi" data-ru="Республиканская<br><em>Специализированная</em><br>Школа Дизайна">
+        Respublika<br><em>Ixtisoslashtirilgan</em><br>Dizayn Maktabi
+      </span>
+    </h1>
+    <p class="hero-subtitle" 
+       data-uz="7-sinf bitiruvchilari uchun 2026-yilgi qabul jarayoni boshlanmoqda. Ijodiy salohiyatingizni namoyish eting."
+       data-ru="Приём для выпускников 7 класса на 2026 учебный год. Покажите свой творческий потенциал.">
+      7-sinf bitiruvchilari uchun 2026-yilgi qabul jarayoni boshlanmoqda. Ijodiy salohiyatingizni namoyish eting.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('apply')"
+        data-uz="Ariza topshirish" data-ru="Подать заявление">Ariza topshirish</button>
+      <button class="btn-outline" onclick="showPage('directions')"
+        data-uz="Yo'nalishlar →" data-ru="Направления →">Yo'nalishlar →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label" data-uz="Yo'nalish" data-ru="Направлений">Yo'nalish</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300</div>
+        <div class="stat-label" data-uz="Jami ball" data-ru="Общий балл">Jami ball</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label" data-uz="Imtihon kuni" data-ru="Дня экзаменов">Imtihon kuni</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 2: ABOUT -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <p class="section-label" data-uz="Maktab haqida" data-ru="О школе">Maktab haqida</p>
+      <h2 class="section-title">
+        <span data-uz="Ijodiy<br><em>kelajak</em><br>siz bilan" data-ru="Творческое<br><em>будущее</em><br>с вами">Ijodiy<br><em>kelajak</em><br>siz bilan</span>
+      </h2>
+      <p class="body-text" data-uz="Respublika Ixtisoslashtirilgan Dizayn Maktabi 7-sinf bazasida (8-sinfga qabul) ijodkor yoshlarni kasbiy dizayn yo'nalishlarida tayyorlaydi. Maktab adolatli va shaffof tanlov mexanizmini ta'minlaydi."
+         data-ru="Республиканская специализированная Школа Дизайна готовит творческих молодых людей по профессиональным направлениям дизайна на базе 7 класса. Школа обеспечивает справедливый и прозрачный отбор.">
+        Respublika Ixtisoslashtirilgan Dizayn Maktabi 7-sinf bazasida (8-sinfga qabul) ijodkor yoshlarni kasbiy dizayn yo'nalishlarida tayyorlaydi.
+      </p>
+      <p class="body-text" data-uz="Qabul jarayoni 2026-yil 30-maydan 30-iyunga qadar davom etadi. Ikki tilda — o'zbek va rus tillarida o'qitish imkoniyati mavjud."
+         data-ru="Приём продолжается с 30 мая по 30 июня 2026 года. Обучение ведётся на двух языках — узбекском и русском.">
+        Qabul jarayoni 2026-yil 30-maydan 30-iyunga qadar davom etadi. O'zbek va rus tillarida o'qitish mavjud.
+      </p>
+      <div style="margin-top:2.5rem">
+        <button class="btn-primary" onclick="showPage('directions')"
+          data-uz="Barcha yo'nalishlar" data-ru="Все направления">Barcha yo'nalishlar</button>
+      </div>
+    </div>
+    <div class="about-card-grid">
+      <div class="about-card">
+        <div class="about-card-num">12</div>
+        <div class="about-card-label" data-uz="Ta'lim yo'nalishi" data-ru="Направлений">Ta'lim yo'nalishi</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">2</div>
+        <div class="about-card-label" data-uz="Til guruhi" data-ru="Языковые группы">Til guruhi</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">3</div>
+        <div class="about-card-label" data-uz="Imtihon kuni" data-ru="Дня экзаменов">Imtihon kuni</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">15</div>
+        <div class="about-card-label" data-uz="Minimal portfolio" data-ru="Мин. портфолио">Minimal portfolio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 3: DIRECTIONS -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="directions" style="min-height:auto;padding:8rem 3rem;align-items:center;">
+  <div class="directions-inner">
+    <div class="directions-header">
+      <div>
+        <p class="section-label" data-uz="Ta'lim yo'nalishlari" data-ru="Направления обучения">Ta'lim yo'nalishlari</p>
+        <h2 class="section-title" data-uz="12 ta <em>ixtisoslik</em>" data-ru="12 <em>специальностей</em>">12 ta <em>ixtisoslik</em></h2>
+      </div>
+      <p style="font-size:0.8rem;color:rgba(15,14,12,0.5);max-width:300px;line-height:1.6"
+         data-uz="🇷🇺 belgisi — rus tili guruhida o'qitish mavjud"
+         data-ru="🇷🇺 — обучение ведётся на русском языке">
+        🇷🇺 belgisi — rus tili guruhida o'qitish mavjud
+      </p>
+    </div>
+    <div class="dir-grid" id="dirGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 4: EXAM -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="exam" style="padding:8rem 3rem;">
+  <div class="exam-inner">
+    <p class="section-label" style="color:var(--gold)" data-uz="Kirish imtihonlari" data-ru="Вступительные экзамены">Kirish imtihonlari</p>
+    <h2 class="section-title" style="color:var(--cream)">
+      <span data-uz="3 kunlik <em>ijodiy</em> imtihon" data-ru="3-дневный <em>творческий</em> экзамен">3 kunlik <em>ijodiy</em> imtihon</span>
+    </h2>
+    <div class="exam-days">
+      <div class="exam-day">
+        <div class="day-num">1</div>
+        <div class="day-label" data-uz="Birinchi kun" data-ru="Первый день">Birinchi kun</div>
+        <div class="day-title" data-uz="Qalam Tasvir" data-ru="Рисунок">Qalam Tasvir</div>
+        <ul class="day-items">
+          <li data-uz="Geometrik jismlar, buyumlar yoki portret" data-ru="Геометрические тела, предметы или портрет">Geometrik jismlar, buyumlar yoki portret</li>
+          <li data-uz="Chizma savodxonligi va proporsiya" data-ru="Грамотность рисунка и пропорции">Chizma savodxonligi va proporsiya</li>
+          <li data-uz="Perspektiva va hajmni berish" data-ru="Перспектива и передача объёма">Perspektiva va hajmni berish</li>
+          <li data-uz="Materiallar: Qora qalam, o'chirg'ich, A3" data-ru="Материалы: карандаш, ластик, А3">Materiallar: Qora qalam, o'chirg'ich, A3</li>
+        </ul>
+        <div class="day-score">100</div>
+        <div class="day-score-label" data-uz="ball" data-ru="баллов">ball</div>
+      </div>
+      <div class="exam-day">
+        <div class="day-num">2</div>
+        <div class="day-label" data-uz="Ikkinchi kun" data-ru="Второй день">Ikkinchi kun</div>
+        <div class="day-title" data-uz="Rang Tasvir" data-ru="Живопись">Rang Tasvir</div>
+        <ul class="day-items">
+          <li data-uz="Natyurmort yoki mavzuli kompozitsiya" data-ru="Натюрморт или тематическая композиция">Natyurmort yoki mavzuli kompozitsiya</li>
+          <li data-uz="Rangshunoslik va tonallik" data-ru="Цветоведение и тональность">Rangshunoslik va tonallik</li>
+          <li data-uz="Kolorit va bo'yoq madaniyati" data-ru="Колорит и культура работы с красками">Kolorit va bo'yoq madaniyati</li>
+          <li data-uz="Materiallar: Akvarel/Guash, mo'yqalam, A3" data-ru="Материалы: акварель/гуашь, кисти, А3">Materiallar: Akvarel/Guash, mo'yqalam, A3</li>
+        </ul>
+        <div class="day-score">100</div>
+        <div class="day-score-label" data-uz="ball" data-ru="баллов">ball</div>
+      </div>
+      <div class="exam-day">
+        <div class="day-num">3</div>
+        <div class="day-label" data-uz="Uchinchi kun" data-ru="Третий день">Uchinchi kun</div>
+        <div class="day-title" data-uz="Kompozitsiya" data-ru="Композиция">Kompozitsiya</div>
+        <ul class="day-items">
+          <li data-uz="Mavzu asosida erkin ijodiy ish" data-ru="Свободная творческая работа по теме">Mavzu asosida erkin ijodiy ish</li>
+          <li data-uz="G'oyaviy yechim va ijodiy tafakkur" data-ru="Образное решение и творческое мышление">G'oyaviy yechim va ijodiy tafakkur</li>
+          <li data-uz="Fazoni his qilish va butunlik" data-ru="Чувство пространства и целостность">Fazoni his qilish va butunlik</li>
+          <li data-uz="Materiallar: O'zi tanlagan texnika" data-ru="Материалы: техника по выбору">Materiallar: O'zi tanlagan texnika</li>
+        </ul>
+        <div class="day-score">100</div>
+        <div class="day-score-label" data-uz="ball" data-ru="баллов">ball</div>
+      </div>
+    </div>
+    <div class="exam-total">
+      <div>
+        <div class="total-label" data-uz="Jami maksimal ball" data-ru="Итого максимальный балл">Jami maksimal ball</div>
+        <div class="total-num">300</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.6);font-size:0.85rem;line-height:1.7;max-width:400px"
+           data-uz="Har bir fan bo'yicha alohida baholash amalga oshiriladi. Umumiy natija 300 ballik tizimda hisoblanadi."
+           data-ru="Оценка проводится по каждому предмету отдельно. Итоговый результат рассчитывается по 300-балльной системе.">
+        Har bir fan bo'yicha alohida baholash amalga oshiriladi. Umumiy natija 300 ballik tizimda hisoblanadi.
+      </div>
+      <button class="btn-primary" onclick="showPage('scoring')"
+        data-uz="Baholash mezonlari →" data-ru="Критерии оценки →">Baholash mezonlari →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 5: PORTFOLIO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="portfolio" style="padding:8rem 3rem;">
+  <div class="port-inner">
+    <div>
+      <p class="section-label" data-uz="Dastlabki portfolio" data-ru="Предварительное портфолио">Dastlabki portfolio</p>
+      <h2 class="section-title">
+        <span data-uz="15 ta <em>mustaqil</em> ijodiy ish" data-ru="15 <em>самостоятельных</em> творческих работ">15 ta <em>mustaqil</em> ijodiy ish</span>
+      </h2>
+      <div class="port-requirements">
+        <div class="req-row">
+          <div class="req-icon">📐</div>
+          <div class="req-text">
+            <strong data-uz="Format" data-ru="Формат">Format</strong>
+            <p data-uz="Barcha ishlar A3 (297×420 mm) o'lchamida" data-ru="Все работы в формате А3 (297×420 мм)">Barcha ishlar A3 (297×420 mm) o'lchamida</p>
+          </div>
+        </div>
+        <div class="req-row">
+          <div class="req-icon">🖊</div>
+          <div class="req-text">
+            <strong data-uz="Qalam tasvir (Grafika)" data-ru="Рисунок карандашом">Qalam tasvir (Grafika)</strong>
+            <p data-uz="Konstruktiv chizma, yorug'-soya, perspektiva" data-ru="Конструктивный рисунок, светотень, перспектива">Konstruktiv chizma, yorug'-soya, perspektiva</p>
+          </div>
+        </div>
+        <div class="req-row">
+          <div class="req-icon">🎨</div>
+          <div class="req-text">
+            <strong data-uz="Rang tasvir (Jivopis)" data-ru="Живопись">Rang tasvir (Jivopis)</strong>
+            <p data-uz="Akvarel yoki guash bilan ishlangan rangdor asarlar" data-ru="Цветные работы акварелью или гуашью">Akvarel yoki guash bilan ishlangan rangdor asarlar</p>
+          </div>
+        </div>
+        <div class="req-row">
+          <div class="req-icon">✏️</div>
+          <div class="req-text">
+            <strong data-uz="Kompozitsiya" data-ru="Композиция">Kompozitsiya</strong>
+            <p data-uz="Mavzuli va dekorativ kompozitsiyalar" data-ru="Тематические и декоративные композиции">Mavzuli va dekorativ kompozitsiyalar</p>
+          </div>
+        </div>
+      </div>
+      <div class="docs-list">
+        <h4 data-uz="Hujjatlar to'plami" data-ru="Пакет документов">Hujjatlar to'plami</h4>
+        <div class="doc-item"><span class="doc-num">1</span><span data-uz="Ariza" data-ru="Заявление">Ariza</span></div>
+        <div class="doc-item"><span class="doc-num">2</span><span data-uz="Shaxsiy guvohnoma nusxasi" data-ru="Копия удостоверения личности">Shaxsiy guvohnoma nusxasi</span></div>
+        <div class="doc-item"><span class="doc-num">3</span><span data-uz="7-sinf tabeli" data-ru="Табель за 7 класс">7-sinf tabeli</span></div>
+        <div class="doc-item"><span class="doc-num">4</span><span data-uz="Tibbiy ma'lumotnoma (f-086)" data-ru="Медицинская справка (ф-086)">Tibbiy ma'lumotnoma (f-086)</span></div>
+        <div class="doc-item"><span class="doc-num">5</span><span data-uz="Dastlabki portfolio (15 ta A3)" data-ru="Предварительное портфолио (15 работ А3)">Dastlabki portfolio (15 ta A3)</span></div>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:1rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(15,14,12,0.45)"
+           data-uz="Portfolio ko'rinishi (15 ish × A3)" data-ru="Вид портфолио (15 работ × А3)">
+        Portfolio ko'rinishi (15 ish × A3)
+      </div>
+      <div class="port-visual" id="portVisual"></div>
+      <div class="port-legend">
+        <span><span class="legend-dot" style="background:var(--ink)"></span>
+          <span data-uz="Qalam tasvir" data-ru="Рисунок">Qalam tasvir</span></span>
+        <span><span class="legend-dot" style="background:var(--gold)"></span>
+          <span data-uz="Rang tasvir" data-ru="Живопись">Rang tasvir</span></span>
+        <span><span class="legend-dot" style="background:var(--sage)"></span>
+          <span data-uz="Kompozitsiya" data-ru="Композиция">Kompozitsiya</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 6: REQUIREMENTS -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="requirements" style="padding:8rem 3rem;min-height:auto;">
+  <div class="req-inner">
+    <p class="section-label" data-uz="Nomzodlarga talablar" data-ru="Требования к кандидатам">Nomzodlarga talablar</p>
+    <h2 class="section-title">
+      <span data-uz="Kimlar <em>qatnasha oladi?</em>" data-ru="Кто может <em>участвовать?</em>">Kimlar <em>qatnasha oladi?</em></span>
+    </h2>
+    <div class="req-grid">
+      <div class="req-block">
+        <div class="req-block-icon">🎓</div>
+        <h3 data-uz="Ta'lim talablari" data-ru="Образовательные требования">Ta'lim talablari</h3>
+        <ul>
+          <li data-uz="7-sinfni muvaffaqiyatli tamomlagan" data-ru="Успешно окончил 7 класс">7-sinfni muvaffaqiyatli tamomlagan</li>
+          <li data-uz="8-sinfga o'tuvchi o'quvchi" data-ru="Поступает в 8 класс">8-sinfga o'tuvchi o'quvchi</li>
+          <li data-uz="Maktab tabeli taqdim etiladi" data-ru="Предоставляется табель">Maktab tabeli taqdim etiladi</li>
+        </ul>
+      </div>
+      <div class="req-block">
+        <div class="req-block-icon">📋</div>
+        <h3 data-uz="Hujjatlar" data-ru="Документы">Hujjatlar</h3>
+        <ul>
+          <li data-uz="Ariza (belgilangan shakl)" data-ru="Заявление (установленная форма)">Ariza (belgilangan shakl)</li>
+          <li data-uz="Shaxsiy guvohnoma nusxasi" data-ru="Копия удостоверения личности">Shaxsiy guvohnoma nusxasi</li>
+          <li data-uz="7-sinf tabeli (original)" data-ru="Табель 7 класса (оригинал)">7-sinf tabeli (original)</li>
+          <li data-uz="Tibbiy ma'lumotnoma f-086" data-ru="Медицинская справка ф-086">Tibbiy ma'lumotnoma f-086</li>
+          <li data-uz="Dastlabki portfolio" data-ru="Предварительное портфолио">Dastlabki portfolio</li>
+        </ul>
+      </div>
+      <div class="req-block">
+        <div class="req-block-icon">🎨</div>
+        <h3 data-uz="Portfolio talablari" data-ru="Требования к портфолио">Portfolio talablari</h3>
+        <ul>
+          <li data-uz="Kamida 15 ta mustaqil ish" data-ru="Не менее 15 самостоятельных работ">Kamida 15 ta mustaqil ish</li>
+          <li data-uz="Barcha ishlar A3 formatda" data-ru="Все работы формата А3">Barcha ishlar A3 formatda</li>
+          <li data-uz="3 texnika qamrab olingan" data-ru="Охвачены 3 техники">3 texnika qamrab olingan</li>
+          <li data-uz="Mustaqil ijodiy ishlar" data-ru="Самостоятельные творческие работы">Mustaqil ijodiy ishlar</li>
+        </ul>
+      </div>
+      <div class="req-block">
+        <div class="req-block-icon">🌐</div>
+        <h3 data-uz="Til guruhlari" data-ru="Языковые группы">Til guruhlari</h3>
+        <ul>
+          <li data-uz="O'zbek tili — barcha 12 yo'nalish" data-ru="Узбекский — все 12 направлений">O'zbek tili — barcha 12 yo'nalish</li>
+          <li data-uz="Rus tili — 6 yo'nalish" data-ru="Русский язык — 6 направлений">Rus tili — 6 yo'nalish</li>
+          <li data-uz="Imtihon ikkala tilda" data-ru="Экзамен на обоих языках">Imtihon ikkala tilda</li>
+          <li data-uz="Rus tilida konsultatsiya mavjud" data-ru="Консультация на русском языке">Rus tilida konsultatsiya mavjud</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-bar">
+      <h3 data-uz="Qabul <em>jadvali</em>" data-ru="График <em>приёма</em>">Qabul <em>jadvali</em></h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot active"></div>
+          <div class="tl-date">30-May</div>
+          <div class="tl-label" data-uz="Qabul boshlanadi" data-ru="Начало приёма">Qabul boshlanadi</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">+2 kun</div>
+          <div class="tl-label" data-uz="Konsultatsiya kunlari" data-ru="Дни консультаций">Konsultatsiya kunlari</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">+3 kun</div>
+          <div class="tl-label" data-uz="Imtihon (1-2-3 kun)" data-ru="Экзамен (1-2-3 день)">Imtihon (1-2-3 kun)</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">+48 soat</div>
+          <div class="tl-label" data-uz="Natijalar e'lon" data-ru="Объявление результатов">Natijalar e'lon</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">+24 soat</div>
+          <div class="tl-label" data-uz="Apellyatsiya muddati" data-ru="Срок апелляции">Apellyatsiya muddati</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">30-Iyun</div>
+          <div class="tl-label" data-uz="Qabul yakunlanadi" data-ru="Завершение приёма">Qabul yakunlanadi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 7: CONSULTATION -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="consultation" style="padding:8rem 3rem;">
+  <div class="cons-inner">
+    <div>
+      <p class="section-label" data-uz="Konsultatsiya kunlari" data-ru="Дни консультаций">Konsultatsiya kunlari</p>
+      <h2 class="section-title">
+        <span data-uz="Imtihondan oldin <em>2 kun</em>" data-ru="<em>2 дня</em> до экзамена">Imtihondan oldin <em>2 kun</em></span>
+      </h2>
+      <p class="body-text" data-uz="Nomzodlar va ularning ota-onalari uchun ochiq eshiklar kuni va amaliy mashg'ulotlar o'tkaziladi."
+         data-ru="Для кандидатов и их родителей проводятся дни открытых дверей и практические занятия.">
+        Nomzodlar va ularning ota-onalari uchun ochiq eshiklar kuni va amaliy mashg'ulotlar o'tkaziladi.
+      </p>
+      <ul class="cons-items">
+        <li>
+          <span class="cons-icon">📋</span>
+          <div class="cons-text">
+            <strong data-uz="Imtihon talablari va format" data-ru="Требования и формат экзамена">Imtihon talablari va format</strong>
+            <p data-uz="Har bir kun uchun vazifalar va materiallar bilan tanishish" data-ru="Знакомство с заданиями и материалами каждого дня">Har bir kun uchun vazifalar va materiallar bilan tanishish</p>
+          </div>
+        </li>
+        <li>
+          <span class="cons-icon">🎨</span>
+          <div class="cons-text">
+            <strong data-uz="Amaliy mashg'ulotlar" data-ru="Практические занятия">Amaliy mashg'ulotlar</strong>
+            <p data-uz="Mini-imtihon formatida ko'nikmalarni sinab ko'rish" data-ru="Пробное тестирование навыков в формате мини-экзамена">Mini-imtihon formatida ko'nikmalarni sinab ko'rish</p>
+          </div>
+        </li>
+        <li>
+          <span class="cons-icon">👪</span>
+          <div class="cons-text">
+            <strong data-uz="Ochiq eshiklar kuni" data-ru="День открытых дверей">Ochiq eshiklar kuni</strong>
+            <p data-uz="Ota-onalar uchun maktab bo'limlari bilan tanishish" data-ru="Знакомство родителей с кафедрами школы">Ota-onalar uchun maktab bo'limlari bilan tanishish</p>
+          </div>
+        </li>
+        <li>
+          <span class="cons-icon">🇷🇺</span>
+          <div class="cons-text">
+            <strong data-uz="Rus tilida konsultatsiya" data-ru="Консультация на русском языке">Rus tilida konsultatsiya</strong>
+            <p data-uz="Rangtasvir, Zargarlik, Sanoat, Kompyuter, Interyer, Arxitektura yo'nalishlari uchun" data-ru="Для направлений: Живопись, Ювелирное дело, Промышленный, Компьютерный, Интерьер, Архитектура">Rangtasvir, Zargarlik, Sanoat, Kompyuter, Interyer, Arxitektura yo'nalishlari uchun</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="cons-highlight">
+      <div class="big-num">2</div>
+      <p data-uz="Imtihondan oldingi tayyorgarlik kunlari" data-ru="Дня подготовки перед экзаменом">Imtihondan oldingi tayyorgarlik kunlari</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 8: SCORING -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="scoring" style="padding:8rem 3rem;min-height:auto;">
+  <div class="scoring-inner">
+    <p class="section-label" data-uz="Baholash mezonlari" data-ru="Критерии оценки">Baholash mezonlari</p>
+    <h2 class="section-title">
+      <span data-uz="Har bir fan <em>100 ball</em>" data-ru="Каждый предмет <em>100 баллов</em>">Har bir fan <em>100 ball</em></span>
+    </h2>
+    <div class="scoring-cards">
+      <div class="score-card">
+        <div class="score-card-label" data-uz="1-kun" data-ru="1-й день">1-kun</div>
+        <div class="score-card-title" data-uz="Qalam Tasvir" data-ru="Рисунок">Qalam Tasvir</div>
+        <div class="score-bar-wrap"><div class="score-bar"></div></div>
+        <div class="score-card-num">100</div>
+        <ul class="criteria-list" style="margin-top:1.5rem">
+          <li data-uz="Aniqlik va konstruksiya" data-ru="Точность и конструкция">Aniqlik va konstruksiya</li>
+          <li data-uz="Yorug'-soya va tonallik" data-ru="Светотень и тональность">Yorug'-soya va tonallik</li>
+          <li data-uz="Proporsiya va perspektiva" data-ru="Пропорции и перспектива">Proporsiya va perspektiva</li>
+        </ul>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label" data-uz="2-kun" data-ru="2-й день">2-kun</div>
+        <div class="score-card-title" data-uz="Rang Tasvir" data-ru="Живопись">Rang Tasvir</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="animation-delay:0.3s"></div></div>
+        <div class="score-card-num">100</div>
+        <ul class="criteria-list" style="margin-top:1.5rem">
+          <li data-uz="Rang uyg'unligi" data-ru="Цветовая гармония">Rang uyg'unligi</li>
+          <li data-uz="Faktura va obrazlilik" data-ru="Фактура и образность">Faktura va obrazlilik</li>
+          <li data-uz="Kolorit va bo'yoq madaniyati" data-ru="Колорит и культура краски">Kolorit va bo'yoq madaniyati</li>
+        </ul>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label" data-uz="3-kun" data-ru="3-й день">3-kun</div>
+        <div class="score-card-title" data-uz="Kompozitsiya" data-ru="Композиция">Kompozitsiya</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="animation-delay:0.6s"></div></div>
+        <div class="score-card-num">100</div>
+        <ul class="criteria-list" style="margin-top:1.5rem">
+          <li data-uz="G'oya yangiligi va ritm" data-ru="Новизна идеи и ритм">G'oya yangiligi va ritm</li>
+          <li data-uz="Butunlik va kompozitsion yechim" data-ru="Целостность и композиционное решение">Butunlik va kompozitsion yechim</li>
+          <li data-uz="Ijodiy tafakkur" data-ru="Творческое мышление">Ijodiy tafakkur</li>
+        </ul>
+      </div>
+    </div>
+    <div class="total-banner">
+      <div>
+        <div class="label" data-uz="Jami maksimal natija" data-ru="Итого максимальный результат">Jami maksimal natija</div>
+        <div class="big">300 ball</div>
+      </div>
+      <p class="desc" data-uz="Har uch imtihon ballari yig'indisi bo'yicha reyting tuziladi. Natijalar yo'nalishlar va til guruhlari bo'yicha alohida e'lon qilinadi."
+         data-ru="Рейтинг составляется по сумме баллов трёх экзаменов. Результаты объявляются отдельно по направлениям и языковым группам.">
+        Har uch imtihon ballari yig'indisi bo'yicha reyting tuziladi. Natijalar yo'nalishlar va til guruhlari bo'yicha alohida e'lon qilinadi.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 9: INFRASTRUCTURE -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="infrastructure" style="padding:8rem 3rem;min-height:auto;">
+  <div class="infra-inner">
+    <p class="section-label" data-uz="Texnik ta'minot" data-ru="Техническое обеспечение">Texnik ta'minot</p>
+    <h2 class="section-title">
+      <span data-uz="Imtihon <em>muhiti</em>" data-ru="Экзаменационная <em>среда</em>">Imtihon <em>muhiti</em></span>
+    </h2>
+    <div class="infra-grid">
+      <div class="infra-card">
+        <div class="infra-icon">🏛️</div>
+        <div class="infra-title" data-uz="Grafika xonalari" data-ru="Кабинеты рисунка">Grafika xonalari</div>
+        <p class="infra-text" data-uz="Tabiiy yoritish (zenit fonarlar) va sun'iy yoritish bilan ta'minlangan. Maxsus chizma stollari mavjud."
+           data-ru="Оснащены естественным освещением (зенитные фонари) и искусственным светом. Специальные чертёжные столы.">
+          Tabiiy yoritish (zenit fonarlar) va sun'iy yoritish bilan ta'minlangan. Maxsus chizma stollari mavjud.
+        </p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">🎨</div>
+        <div class="infra-title" data-uz="Rangtasvir xonalari" data-ru="Живописные мастерские">Rangtasvir xonalari</div>
+        <p class="infra-text" data-uz="Natyurmort qo'yish uchun maxsus postamentlar, suv manbalari va yaxshi ventilyatsiya ta'minlangan."
+           data-ru="Специальные постаменты для натюрморта, водоснабжение и хорошая вентиляция.">
+          Natyurmort qo'yish uchun maxsus postamentlar, suv manbalari va yaxshi ventilyatsiya ta'minlangan.
+        </p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">📋</div>
+        <div class="infra-title" data-uz="Ikki tilli muhit" data-ru="Двуязычная среда">Ikki tilli muhit</div>
+        <p class="infra-text" data-uz="Imtihon varaqalari, topshiriqlar va ko'rsatmalar o'zbek va rus tillarida ikki nusxada tayyorlanadi."
+           data-ru="Экзаменационные листы, задания и инструкции готовятся в двух экземплярах — на узбекском и русском языках.">
+          Imtihon varaqalari, topshiriqlar va ko'rsatmalar o'zbek va rus tillarida ikki nusxada tayyorlanadi.
+        </p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">📹</div>
+        <div class="infra-title" data-uz="Shaffoflik tizimi" data-ru="Система прозрачности">Shaffoflik tizimi</div>
+        <p class="infra-text" data-uz="Video-kuzatuv tizimi orqali barcha imtihon xonalarida shaffoflik ta'minlanadi. Adolatli baholash kafolatlangan."
+           data-ru="Прозрачность обеспечивается через систему видеонаблюдения во всех экзаменационных кабинетах.">
+          Video-kuzatuv tizimi orqali barcha imtihon xonalarida shaffoflik ta'minlanadi.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 10: COMMITTEE -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="committee" style="padding:8rem 3rem;min-height:auto;">
+  <div class="comm-inner">
+    <p class="section-label" data-uz="Tanlov komissiyasi" data-ru="Отборочная комиссия">Tanlov komissiyasi</p>
+    <h2 class="section-title" style="color:var(--cream)">
+      <span data-uz="<em>Tajribali</em> ekspertlar" data-ru="<em>Опытные</em> эксперты"><em>Tajribali</em> ekspertlar</span>
+    </h2>
+    <div class="comm-grid">
+      <div class="comm-card">
+        <div class="comm-avatar">🏛️</div>
+        <div class="comm-role" data-uz="Rais" data-ru="Председатель">Rais</div>
+        <div class="comm-name" data-uz="Maktab rahbariyati vakili" data-ru="Представитель руководства школы">Maktab rahbariyati vakili</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">📐</div>
+        <div class="comm-role" data-uz="Fan bo'yicha mas'ul" data-ru="Ответственный по предмету">Fan bo'yicha mas'ul</div>
+        <div class="comm-name" data-uz="Qalam tasvir kafedrasi mudiri" data-ru="Заведующий кафедрой рисунка">Qalam tasvir kafedrasi mudiri</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">🎨</div>
+        <div class="comm-role" data-uz="Fan bo'yicha mas'ul" data-ru="Ответственный по предмету">Fan bo'yicha mas'ul</div>
+        <div class="comm-name" data-uz="Rang tasvir kafedrasi mudiri" data-ru="Заведующий кафедрой живописи">Rang tasvir kafedrasi mudiri</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">✏️</div>
+        <div class="comm-role" data-uz="Fan bo'yicha mas'ul" data-ru="Ответственный по предмету">Fan bo'yicha mas'ul</div>
+        <div class="comm-name" data-uz="Kompozitsiya kafedrasi mudiri" data-ru="Заведующий кафедрой композиции">Kompozitsiya kafedrasi mudiri</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">🇺🇿</div>
+        <div class="comm-role" data-uz="Til bo'yicha mas'ul" data-ru="Ответственный по языку">Til bo'yicha mas'ul</div>
+        <div class="comm-name" data-uz="O'zbek tili guruh metodisti" data-ru="Методист узбекской группы">O'zbek tili guruh metodisti</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">🇷🇺</div>
+        <div class="comm-role" data-uz="Til bo'yicha mas'ul" data-ru="Ответственный по языку">Til bo'yicha mas'ul</div>
+        <div class="comm-name" data-uz="Rus tili guruh metodisti" data-ru="Методист русской группы">Rus tili guruh metodisti</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">⭐</div>
+        <div class="comm-role" data-uz="Mustaqil ekspert" data-ru="Независимый эксперт">Mustaqil ekspert</div>
+        <div class="comm-name" data-uz="Taniqli dizayner va rassom" data-ru="Известный дизайнер и художник">Taniqli dizayner va rassom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 11: RESULTS -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="results" style="padding:8rem 3rem;min-height:auto;">
+  <div class="results-inner">
+    <div>
+      <p class="section-label" data-uz="Natijalar tartibi" data-ru="Порядок результатов">Natijalar tartibi</p>
+      <h2 class="section-title">
+        <span data-uz="Shaffof va <em>adolatli</em>" data-ru="Прозрачно и <em>справедливо</em>">Shaffof va <em>adolatli</em></span>
+      </h2>
+      <div class="results-timeline">
+        <div class="rt-item">
+          <div class="rt-dot-wrap"><div class="rt-dot"></div></div>
+          <div class="rt-content">
+            <div class="rt-time" data-uz="Imtihon yakunlangandan so'ng" data-ru="После завершения экзамена">Imtihon yakunlangandan so'ng</div>
+            <div class="rt-title" data-uz="48 soat ichida" data-ru="В течение 48 часов">48 soat ichida</div>
+            <p class="rt-desc" data-uz="Natijalar rasmiy ravishda e'lon qilinadi" data-ru="Результаты официально объявляются">Natijalar rasmiy ravishda e'lon qilinadi</p>
+          </div>
+        </div>
+        <div class="rt-item">
+          <div class="rt-dot-wrap"><div class="rt-dot"></div></div>
+          <div class="rt-content">
+            <div class="rt-time" data-uz="Natijalar shakli" data-ru="Форма результатов">Natijalar shakli</div>
+            <div class="rt-title" data-uz="Reyting jadvali" data-ru="Рейтинговая таблица">Reyting jadvali</div>
+            <p class="rt-desc" data-uz="Yo'nalishlar kesimida va til guruhlari (O'zbek/Rus) bo'yicha alohida" data-ru="Отдельно по направлениям и языковым группам (Узбекский/Русский)">Yo'nalishlar kesimida va til guruhlari bo'yicha alohida</p>
+          </div>
+        </div>
+        <div class="rt-item">
+          <div class="rt-dot-wrap"><div class="rt-dot"></div></div>
+          <div class="rt-content">
+            <div class="rt-time" data-uz="Natijalar e'lonidan keyin" data-ru="После объявления результатов">Natijalar e'lonidan keyin</div>
+            <div class="rt-title" data-uz="24 soat ichida apellyatsiya" data-ru="Апелляция в течение 24 часов">24 soat ichida apellyatsiya</div>
+            <p class="rt-desc" data-uz="Natija bilan rozi bo'lmasangiz, belgilangan muddat ichida ariza topshiring" data-ru="Если не согласны с результатом, подайте заявление в установленный срок">Natija bilan rozi bo'lmasangiz, belgilangan muddat ichida ariza topshiring</p>
+          </div>
+        </div>
+      </div>
+      <div class="appeal-box">
+        <h4 data-uz="Apellyatsiya tartibi" data-ru="Порядок апелляции">Apellyatsiya tartibi</h4>
+        <p data-uz="Natijalar e'lon qilingandan keyin 24 soat ichida yozma ariza taqdim etiladi. Apellyatsiya komissiyasi tomonidan qayta ko'rib chiqiladi va qaror beriladi."
+           data-ru="Письменное заявление подаётся в течение 24 часов после объявления результатов. Апелляционная комиссия пересматривает результат и выносит решение.">
+          Natijalar e'lon qilingandan keyin 24 soat ichida yozma ariza taqdim etiladi. Apellyatsiya komissiyasi tomonidan qayta ko'rib chiqiladi.
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="rating-preview">
+        <h4 data-uz="Namunali reyting jadvali" data-ru="Образец рейтинговой таблицы">Namunali reyting jadvali</h4>
+        <div class="rating-row">
+          <span class="rating-rank">1</span>
+          <div style="flex:1">
+            <div style="font-size:0.8rem;margin-bottom:0.4rem" data-uz="Nomzod A" data-ru="Кандидат А">Nomzod A</div>
+            <div class="rating-bar-wrap"><div class="rating-bar" style="width:95%"></div></div>
+          </div>
+          <span class="rating-score">285</span>
+        </div>
+        <div class="rating-row">
+          <span class="rating-rank">2</span>
+          <div style="flex:1">
+            <div style="font-size:0.8rem;margin-bottom:0.4rem" data-uz="Nomzod B" data-ru="Кандидат Б">Nomzod B</div>
+            <div class="rating-bar-wrap"><div class="rating-bar" style="width:87%"></div></div>
+          </div>
+          <span class="rating-score">261</span>
+        </div>
+        <div class="rating-row">
+          <span class="rating-rank">3</span>
+          <div style="flex:1">
+            <div style="font-size:0.8rem;margin-bottom:0.4rem" data-uz="Nomzod V" data-ru="Кандидат В">Nomzod V</div>
+            <div class="rating-bar-wrap"><div class="rating-bar" style="width:79%"></div></div>
+          </div>
+          <span class="rating-score">237</span>
+        </div>
+        <div class="rating-row">
+          <span class="rating-rank">4</span>
+          <div style="flex:1">
+            <div style="font-size:0.8rem;margin-bottom:0.4rem" data-uz="Nomzod G" data-ru="Кандидат Г">Nomzod G</div>
+            <div class="rating-bar-wrap"><div class="rating-bar" style="width:70%"></div></div>
+          </div>
+          <span class="rating-score">210</span>
+        </div>
+        <div class="rating-row">
+          <span class="rating-rank">5</span>
+          <div style="flex:1">
+            <div style="font-size:0.8rem;margin-bottom:0.4rem" data-uz="Nomzod D" data-ru="Кандидат Д">Nomzod D</div>
+            <div class="rating-bar-wrap"><div class="rating-bar" style="width:63%"></div></div>
+          </div>
+          <span class="rating-score">189</span>
+        </div>
+      </div>
+      <div style="margin-top:2rem;padding:2rem;background:var(--cream);border-left:3px solid var(--gold)">
+        <p style="font-size:0.82rem;color:rgba(15,14,12,0.6);line-height:1.7"
+           data-uz="📊 Natijalar yo'nalishlar kesimida va O'zbek/Rus til guruhlari bo'yicha alohida reyting jadvali shaklida taqdim etiladi."
+           data-ru="📊 Результаты представляются в форме рейтинговых таблиц отдельно по направлениям и языковым группам (Узбекский/Русский).">
+          📊 Natijalar yo'nalishlar kesimida va O'zbek/Rus til guruhlari bo'yicha alohida reyting jadvali shaklida taqdim etiladi.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 12: APPLY FORM -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="apply" style="padding:8rem 3rem;min-height:auto;">
+  <div class="apply-inner">
+    <p class="section-label" data-uz="Ariza topshirish" data-ru="Подача заявления">Ariza topshirish</p>
+    <h2 class="section-title">
+      <span data-uz="Qabul uchun <em>ro'yxatdan o'ting</em>" data-ru="<em>Зарегистрируйтесь</em> для поступления">Qabul uchun <em>ro'yxatdan o'ting</em></span>
+    </h2>
+
+    <div id="formContainer">
+      <div class="apply-steps">
+        <div class="step active" id="step1"><div class="step-dot">1</div><div class="step-label" data-uz="Ma'lumot" data-ru="Данные">Ma'lumot</div></div>
+        <div class="step" id="step2"><div class="step-dot">2</div><div class="step-label" data-uz="Yo'nalish" data-ru="Направление">Yo'nalish</div></div>
+        <div class="step" id="step3"><div class="step-dot">3</div><div class="step-label" data-uz="Til guruhi" data-ru="Язык">Til guruhi</div></div>
+        <div class="step" id="step4"><div class="step-dot">4</div><div class="step-label" data-uz="Tasdiqlash" data-ru="Подтверждение">Tasdiqlash</div></div>
+      </div>
+
+      <!-- Panel 1 -->
+      <div class="form-panel active" id="panel1">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-uz="Ism *" data-ru="Имя *">Ism *</label>
+            <input type="text" id="firstName" placeholder="Sardor">
+          </div>
+          <div class="form-group">
+            <label data-uz="Familiya *" data-ru="Фамилия *">Familiya *</label>
+            <input type="text" id="lastName" placeholder="Karimov">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-uz="Telefon raqami *" data-ru="Номер телефона *">Telefon raqami *</label>
+            <input type="text" id="phone" placeholder="+998901234567">
+          </div>
+          <div class="form-group">
+            <label data-uz="Maktab nomi" data-ru="Название школы">Maktab nomi</label>
+            <input type="text" id="school" placeholder="45-maktab">
+          </div>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button class="btn-next" onclick="nextStep(2)" data-uz="Davom etish →" data-ru="Продолжить →">Davom etish →</button>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="form-panel" id="panel2">
+        <div class="form-group">
+          <label data-uz="Ta'lim yo'nalishini tanlang *" data-ru="Выберите направление обучения *">Ta'lim yo'nalishini tanlang *</label>
+          <div class="dir-select-grid" id="dirSelectGrid"></div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="nextStep(1)" data-uz="← Orqaga" data-ru="← Назад">← Orqaga</button>
+          <button class="btn-next" onclick="nextStep(3)" data-uz="Davom etish →" data-ru="Продолжить →">Davom etish →</button>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="form-panel" id="panel3">
+        <div class="form-group">
+          <label data-uz="Til guruhini tanlang *" data-ru="Выберите языковую группу *">Til guruhini tanlang *</label>
+          <div class="lang-options" id="langOptions">
+            <div class="lang-option selected" id="lgUZ" onclick="selectLangGroup('uz')">
+              <span class="flag">🇺🇿</span>
+              <span class="lname" data-uz="O'zbek tili" data-ru="Узбекский язык">O'zbek tili</span>
+            </div>
+            <div class="lang-option" id="lgRU" onclick="selectLangGroup('ru')">
+              <span class="flag">🇷🇺</span>
+              <span class="lname" data-uz="Rus tili" data-ru="Русский язык">Rus tili</span>
+            </div>
+          </div>
+          <p id="ruNote" style="display:none;margin-top:1rem;font-size:0.78rem;color:rgba(15,14,12,0.5);line-height:1.6;padding:0.8rem;background:var(--mist)"
+             data-uz="⚠️ Rus tili guruhi faqat: Rangtasvir, Zargarlik, Sanoat dizayni, Kompyuter grafikasi, Interyer dizayni, Arxitektura dizayni yo'nalishlari uchun mavjud."
+             data-ru="⚠️ Русскоязычная группа доступна только для: Живопись, Ювелирное дело, Промышленный дизайн, Компьютерная графика, Дизайн интерьера, Архитектурный дизайн.">
+          </p>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="nextStep(2)" data-uz="← Orqaga" data-ru="← Назад">← Orqaga</button>
+          <button class="btn-next" onclick="nextStep(4)" data-uz="Ko'rib chiqish →" data-ru="Просмотр →">Ko'rib chiqish →</button>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="form-panel" id="panel4">
+        <div class="confirm-box">
+          <h4 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:2rem"
+              data-uz="Arizangizni tekshiring" data-ru="Проверьте заявление">Arizangizni tekshiring</h4>
+          <div class="confirm-row">
+            <span class="key" data-uz="To'liq ism" data-ru="Полное имя">To'liq ism</span>
+            <span class="val" id="cfName">—</span>
+          </div>
+          <div class="confirm-row">
+            <span class="key" data-uz="Telefon" data-ru="Телефон">Telefon</span>
+            <span class="val" id="cfPhone">—</span>
+          </div>
+          <div class="confirm-row">
+            <span class="key" data-uz="Maktab" data-ru="Школа">Maktab</span>
+            <span class="val" id="cfSchool">—</span>
+          </div>
+          <div class="confirm-row">
+            <span class="key" data-uz="Yo'nalish" data-ru="Направление">Yo'nalish</span>
+            <span class="val" id="cfDir">—</span>
+          </div>
+          <div class="confirm-row">
+            <span class="key" data-uz="Til guruhi" data-ru="Языковая группа">Til guruhi</span>
+            <span class="val" id="cfLang">—</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="nextStep(3)" data-uz="← Orqaga" data-ru="← Назад">← Orqaga</button>
+          <button class="btn-next" onclick="submitForm()" data-uz="✓ Ariza topshirish" data-ru="✓ Подать заявление">✓ Ariza topshirish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <h2 data-uz="Arizangiz qabul qilindi!" data-ru="Заявление принято!">Arizangiz qabul qilindi!</h2>
+      <p data-uz="Tez orada siz bilan bog'lanamiz. Konsultatsiya kunlari haqida xabar beriladi. Omad tilaymiz!"
+         data-ru="Мы свяжемся с вами в ближайшее время. Вы получите уведомление о днях консультации. Удачи!">
+        Tez orada siz bilan bog'lanamiz. Konsultatsiya kunlari haqida xabar beriladi. Omad tilaymiz!
+      </p>
+      <button class="btn-primary" onclick="showPage('hero')" data-uz="Bosh sahifaga qaytish" data-ru="Вернуться на главную">Bosh sahifaga qaytish</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>Dizayn</span> Maktabi</div>
+    <div class="footer-doc">TT-2026-DIZAYN-V.2 · 18-mart 2026</div>
+    <div style="font-size:0.72rem;letter-spacing:0.05em">© 2026 Respublika Ixtisoslashtirilgan Dizayn Maktabi</div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DIRECTIONS = {
+  uz: [
+    { name: "Arxitektura dizayni", ru: true, tags: ["Arxitektura", "Loyiha"] },
+    { name: "Interyer dizayni", ru: true, tags: ["Interyer", "Dizayn"] },
+    { name: "Landshaft dizayni", ru: false, tags: ["Bog'", "Tabiat"] },
+    { name: "Libos dizayni", ru: false, tags: ["Moda", "Tikuvchilik"] },
+    { name: "Kashtachilik san'ati", ru: false, tags: ["Kashta", "San'at"] },
+    { name: "Zardozi", ru: false, tags: ["Zarhal", "An'ana"] },
+    { name: "Sanoat dizayni", ru: true, tags: ["Mahsulot", "Konstruksiya"] },
+    { name: "Kompyuter grafikasi", ru: true, tags: ["Digital", "3D"] },
+    { name: "Gobelen", ru: false, tags: ["To'quv", "San'at"] },
+    { name: "Rangtasvir", ru: true, tags: ["Rassomlik", "Bo'yoq"] },
+    { name: "Naqqoshlik", ru: false, tags: ["Naqsh", "Bezak"] },
+    { name: "Zargarlik san'ati", ru: true, tags: ["Zargarlik", "Metall"] },
+  ],
+  ru: [
+    { name: "Архитектурный дизайн", ru: true, tags: ["Архитектура", "Проект"] },
+    { name: "Дизайн интерьера", ru: true, tags: ["Интерьер", "Дизайн"] },
+    { name: "Ландшафтный дизайн", ru: false, tags: ["Сад", "Природа"] },
+    { name: "Дизайн одежды", ru: false, tags: ["Мода", "Пошив"] },
+    { name: "Искусство вышивки", ru: false, tags: ["Вышивка", "Искусство"] },
+    { name: "Зардози", ru: false, tags: ["Золотошвейное", "Традиция"] },
+    { name: "Промышленный дизайн", ru: true, tags: ["Продукт", "Конструкция"] },
+    { name: "Компьютерная графика", ru: true, tags: ["Digital", "3D"] },
+    { name: "Гобелен", ru: false, tags: ["Ткачество", "Искусство"] },
+    { name: "Живопись", ru: true, tags: ["Живопись", "Краска"] },
+    { name: "Наккошлик", ru: false, tags: ["Орнамент", "Декор"] },
+    { name: "Ювелирное искусство", ru: true, tags: ["Ювелирное", "Металл"] },
+  ]
+};
+
+let currentLang = 'uz';
+let currentStep = 1;
+let selectedDir = null;
+let selectedLangGroup = 'uz';
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1800);
+  buildDirectionGrid();
+  buildPortfolioGrid();
+  buildFormDirections();
+  updateRuNote();
+});
+
+// ── LANG ──────────────────────────────────────────────────────────────────────
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('langUZ').classList.toggle('active', lang === 'uz');
+  document.getElementById('langRU').classList.toggle('active', lang === 'ru');
+
+  // Update all data-uz / data-ru elements
+  document.querySelectorAll('[data-uz]').forEach(el => {
+    const txt = el.getAttribute('data-' + lang);
+    if (!txt) return;
+    if (el.tagName === 'INPUT') {
+      el.placeholder = txt;
+    } else {
+      el.innerHTML = txt;
+    }
+  });
+
+  buildDirectionGrid();
+  buildFormDirections();
+  updateRuNote();
+}
+
+// ── PAGES ─────────────────────────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── MOBILE MENU ───────────────────────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── DIRECTION GRID (Page 3) ───────────────────────────────────────────────────
+function buildDirectionGrid() {
+  const grid = document.getElementById('dirGrid');
+  const dirs = DIRECTIONS[currentLang];
+  grid.innerHTML = dirs.map((d, i) => `
+    <div class="dir-card">
+      ${d.ru ? '<span class="ru-badge">🇷🇺 RU</span>' : ''}
+      <div class="dir-num">0${i+1 < 10 ? '0' : ''}${i+1}</div>
+      <div class="dir-name">${d.name}</div>
+      <div class="dir-tags">${d.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+// ── PORTFOLIO GRID (Page 5) ───────────────────────────────────────────────────
+function buildPortfolioGrid() {
+  const grid = document.getElementById('portVisual');
+  const types = [
+    { label: currentLang === 'uz' ? 'Qalam\ntasvir' : 'Рисунок', bg: 'var(--ink)', color: 'var(--cream)' },
+    { label: currentLang === 'uz' ? 'Rang\ntasvir' : 'Живопись', bg: '#c9a84c33', color: 'var(--ink)' },
+    { label: currentLang === 'uz' ? 'Kompo-\nzitsiya' : 'Компо-\nзиция', bg: '#5a6b5533', color: 'var(--ink)' },
+  ];
+  let html = '';
+  for (let i = 0; i < 15; i++) {
+    const t = types[i % 3];
+    html += `<div class="port-cell filled" style="background:${t.bg};color:${t.color};border-color:transparent;font-size:0.6rem;white-space:pre-line;">${t.label}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ── FORM ──────────────────────────────────────────────────────────────────────
+function buildFormDirections() {
+  const grid = document.getElementById('dirSelectGrid');
+  const dirs = DIRECTIONS[currentLang];
+  grid.innerHTML = dirs.map((d, i) => `
+    <div class="dir-option ${selectedDir === i ? 'selected' : ''}" onclick="selectDir(${i}, this)">
+      ${d.name}
+    </div>
+  `).join('');
+}
+
+function selectDir(idx, el) {
+  selectedDir = idx;
+  document.querySelectorAll('.dir-option').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectLangGroup(lg) {
+  selectedLangGroup = lg;
+  document.getElementById('lgUZ').classList.toggle('selected', lg === 'uz');
+  document.getElementById('lgRU').classList.toggle('selected', lg === 'ru');
+  if (lg === 'ru') document.getElementById('ruNote').style.display = 'block';
+  else document.getElementById('ruNote').style.display = 'none';
+}
+
+function updateRuNote() {
+  const note = document.getElementById('ruNote');
+  if (note) note.textContent = note.getAttribute('data-' + currentLang);
+}
+
+function nextStep(step) {
+  // Validation
+  if (step === 2) {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const ph = document.getElementById('phone').value.trim();
+    if (!fn) { document.getElementById('firstName').classList.add('error'); return; }
+    if (!ln) { document.getElementById('lastName').classList.add('error'); return; }
+    if (!ph.startsWith('+998') || ph.length < 12) { document.getElementById('phone').classList.add('error'); return; }
+    document.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+  }
+  if (step === 3 && selectedDir === null) {
+    alert(currentLang === 'uz' ? "Iltimos, yo'nalishni tanlang!" : "Пожалуйста, выберите направление!");
+    return;
+  }
+  if (step === 4) {
+    // Fill confirm
+    const dirs = DIRECTIONS[currentLang];
+    document.getElementById('cfName').textContent =
+      document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+    document.getElementById('cfPhone').textContent = document.getElementById('phone').value;
+    document.getElementById('cfSchool').textContent = document.getElementById('school').value || '—';
+    document.getElementById('cfDir').textContent = selectedDir !== null ? dirs[selectedDir].name : '—';
+    document.getElementById('cfLang').textContent =
+      selectedLangGroup === 'uz'
+        ? (currentLang === 'uz' ? '🇺🇿 O\'zbek tili' : '🇺🇿 Узбекский язык')
+        : (currentLang === 'uz' ? '🇷🇺 Rus tili' : '🇷🇺 Русский язык');
+  }
+
+  currentStep = step;
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('panel' + i).classList.toggle('active', i === step);
+    const s = document.getElementById('step' + i);
+    s.classList.remove('active', 'done');
+    if (i === step) s.classList.add('active');
+    else if (i < step) s.classList.add('done');
+  }
+}
+
+function submitForm() {
+  document.getElementById('formContainer').style.display = 'none';
+  document.getElementById('successScreen').classList.add('show');
+}
+</script>
+</body>
+</html>
